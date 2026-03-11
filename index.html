@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technique 04: Hollow Technique — @serenacreando</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0E9DF;--bg2:#E8E0D4;--card:#FAF6F0;--ink:#1A1208;--ink2:#3A2818;--mid:#4A3728;--lo:#7A6858;--terra:#B85535;--t2:#D4845E;--bord:rgba(26,18,8,0.12);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--terra);}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--terra);width:0%;z-index:1000;transition:width .1s;}
+nav{position:fixed;top:2px;left:0;right:0;z-index:500;padding:18px 56px;display:flex;align-items:center;justify-content:space-between;background:rgba(240,233,223,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--bord);}
+.nav-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--ink);}
+.nav-series{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lo);display:flex;align-items:center;gap:12px;}
+.nav-series span{color:var(--terra);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{background:var(--ink);padding:120px 56px 80px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;}
+.hero-hollow-bg{position:absolute;inset:0;pointer-events:none;}
+.hollow-ring{position:absolute;border-radius:50%;}
+.hr1{width:500px;height:500px;border:1px solid rgba(184,85,53,.12);top:-100px;right:-100px;}
+.hr2{width:320px;height:320px;border:1px solid rgba(184,85,53,.1);top:-20px;right:-20px;}
+.hr3{width:180px;height:180px;border:2px solid rgba(184,85,53,.08);top:70px;right:70px;}
+.hr4{width:80px;height:80px;border:1px solid rgba(184,85,53,.15);top:120px;right:120px;}
+.hero-num{font-family:'Playfair Display',serif;font-size:200px;font-weight:900;color:rgba(240,233,223,.04);position:absolute;top:60px;left:40px;line-height:1;pointer-events:none;}
+.hero-left-content{position:relative;z-index:2;}
+.hero-series{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.hero-series::before{content:'';width:24px;height:1px;background:var(--terra);}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(52px,6vw,88px);font-weight:900;line-height:.92;letter-spacing:-.03em;color:var(--bg);margin-bottom:32px;}
+.hero-h1 em{display:block;font-style:italic;color:var(--terra);}
+.hero-sub{font-size:14px;color:rgba(240,233,223,.5);line-height:1.9;max-width:360px;border-left:2px solid rgba(184,85,53,.3);padding-left:18px;margin-bottom:40px;}
+.hero-facts{display:flex;gap:28px;}
+.hf{text-align:center;}
+.hf-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--terra);display:block;}
+.hf-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,233,223,.35);margin-top:2px;display:block;}
+.hero-right{background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:120px 56px 80px;position:relative;overflow:hidden;}
+.hero-right-bg{position:absolute;right:-80px;bottom:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(184,85,53,.1) 0%,transparent 65%);pointer-events:none;}
+.hero-quote{font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,32px);font-style:italic;font-weight:400;color:var(--ink);line-height:1.4;margin-bottom:16px;}
+.hero-quote-source{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--lo);}
+.hero-divider{width:36px;height:1px;background:var(--terra);margin:28px 0;}
+.hero-intro{font-size:14px;color:var(--mid);line-height:1.95;}
+
+/* CHAPTER BAND */
+.ch-band{background:var(--ink2);padding:64px 56px;display:flex;align-items:center;gap:36px;}
+.ch-n{font-family:'Playfair Display',serif;font-size:clamp(60px,10vw,120px);font-weight:900;color:var(--terra);opacity:.5;line-height:1;flex-shrink:0;}
+.ch-text h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,44px);color:var(--bg);font-weight:400;line-height:1.1;}
+.ch-text h2 em{font-style:italic;color:var(--t2);}
+.ch-text p{font-size:13px;color:rgba(240,233,223,.45);margin-top:8px;line-height:1.8;max-width:580px;}
+
+/* SECTIONS */
+.sec{padding:96px 56px;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--terra);}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,56px);font-weight:400;line-height:1.05;margin-bottom:16px;}
+.sec-h2 em{font-style:italic;color:var(--terra);}
+.rule{width:36px;height:2px;background:var(--terra);margin-bottom:28px;}
+.sec-lead{font-size:16px;color:var(--mid);line-height:1.9;max-width:680px;margin-bottom:48px;}
+
+/* TIMELINE */
+.hist-timeline{position:relative;}
+.hist-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--bord);transform:translateX(-50%);}
+.ht-row{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-bottom:48px;}
+.ht-left{text-align:right;padding-right:32px;}
+.ht-right{padding-left:32px;}
+.ht-dot{width:48px;height:48px;background:var(--card);border:2px solid var(--bord);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:10px;font-weight:700;color:var(--terra);position:relative;z-index:2;transition:.25s;cursor:default;}
+.ht-row:hover .ht-dot{background:var(--terra);color:var(--bg);border-color:var(--terra);}
+.ht-date{font-family:'Playfair Display',serif;font-size:18px;color:var(--terra);font-weight:700;display:block;margin-bottom:4px;}
+.ht-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);font-weight:400;margin-bottom:6px;}
+.ht-desc{font-size:13px;color:var(--mid);line-height:1.8;}
+
+/* TWO APPROACH COMPARISON */
+.approach-split{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:48px;}
+.approach-card{padding:40px 36px;border:1px solid var(--bord);}
+.approach-card.build{background:var(--card);}
+.approach-card.solid{background:var(--ink2);}
+.approach-card.solid h3{color:var(--bg);}
+.approach-card.solid .ap-sub{color:var(--t2);}
+.approach-card.solid p{color:rgba(240,233,223,.55);}
+.approach-card.solid .ap-list li{color:rgba(240,233,223,.55);}
+.approach-card.solid .ap-list li::before{color:var(--t2);}
+.ap-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:16px;display:block;}
+.approach-card h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--ink);margin-bottom:4px;}
+.ap-sub{font-size:12px;color:var(--lo);margin-bottom:20px;display:block;}
+.approach-card p{font-size:13px;color:var(--mid);line-height:1.9;margin-bottom:16px;}
+.ap-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ap-list li{font-size:13px;color:var(--mid);line-height:1.7;padding-left:18px;position:relative;}
+.ap-list li::before{content:'→';position:absolute;left:0;color:var(--terra);font-size:11px;}
+
+/* SCIENCE */
+.science-strip{background:var(--ink);padding:80px 56px;}
+.ss-inner{max-width:1100px;margin:0 auto;}
+.ss-inner .sec-tag{color:var(--t2);}
+.ss-inner .sec-tag::before{background:var(--t2);}
+.ss-inner .sec-h2{color:var(--bg);}
+.ss-inner .rule{background:var(--t2);}
+.ss-inner .sec-lead{color:rgba(240,233,223,.5);}
+.science-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px;}
+.sci-card{background:rgba(240,233,223,.04);border:1px solid rgba(240,233,223,.08);padding:32px 28px;transition:.25s;}
+.sci-card:hover{background:rgba(240,233,223,.07);}
+.sci-icon{font-size:32px;display:block;margin-bottom:16px;}
+.sci-card h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--bg);font-weight:400;margin-bottom:10px;}
+.sci-card p{font-size:13px;color:rgba(240,233,223,.5);line-height:1.85;}
+
+/* STEPS */
+.steps-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px;}
+.step-card{background:var(--card);border:1px solid var(--bord);padding:32px 28px;position:relative;overflow:hidden;transition:.25s;}
+.step-card:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(26,18,8,.08);}
+.step-num-bg{position:absolute;right:-12px;top:-12px;font-family:'Playfair Display',serif;font-size:96px;font-weight:900;color:rgba(184,85,53,.06);line-height:1;pointer-events:none;}
+.step-num{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--terra);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.step-num::after{content:'';flex:1;height:1px;background:rgba(184,85,53,.2);}
+.step-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:10px;}
+.step-card p{font-size:13px;color:var(--mid);line-height:1.85;}
+.step-tip{margin-top:14px;padding:10px 14px;background:rgba(184,85,53,.07);border-left:2px solid var(--terra);font-size:12px;color:var(--mid);font-style:italic;}
+
+/* MISTAKES */
+.mistakes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;}
+.mistake-card{padding:32px 28px;border:1px solid var(--bord);background:var(--card);position:relative;}
+.mistake-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--terra);opacity:.3;}
+.mistake-card.danger::before{background:#C43230;opacity:1;}
+.mistake-icon{font-size:28px;display:block;margin-bottom:14px;}
+.mistake-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:8px;}
+.mistake-card p{font-size:13px;color:var(--mid);line-height:1.8;}
+.mistake-fix{margin-top:14px;padding:10px 14px;background:rgba(184,85,53,.06);border-left:2px solid rgba(184,85,53,.3);font-size:12px;color:var(--mid);}
+.mistake-fix strong{color:var(--terra);font-weight:500;}
+
+/* SCULPTURE SECTION */
+.sculpt-sec{background:var(--ink2);padding:96px 56px;}
+.sculpt-inner{max-width:1100px;margin:0 auto;}
+.sculpt-inner .sec-tag{color:var(--t2);}
+.sculpt-inner .sec-tag::before{background:var(--t2);}
+.sculpt-inner .sec-h2{color:var(--bg);}
+.sculpt-inner .rule{background:var(--t2);}
+.sculpt-inner .sec-lead{color:rgba(240,233,223,.5);}
+.sculpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:48px;}
+.sc-panel{padding:36px 32px;border:1px solid rgba(240,233,223,.08);}
+.sc-panel.light{background:rgba(240,233,223,.04);}
+.sc-panel.accent{background:rgba(184,85,53,.12);border-color:rgba(184,85,53,.2);}
+.sc-panel h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--bg);margin-bottom:4px;}
+.sc-sub{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t2);margin-bottom:18px;display:block;}
+.sc-panel p{font-size:13px;color:rgba(240,233,223,.55);line-height:1.9;}
+.sc-stat{display:inline-block;font-family:'Playfair Display',serif;font-size:38px;color:var(--t2);margin:12px 0 4px;}
+.sc-stat-label{font-size:11px;color:rgba(240,233,223,.35);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:16px;}
+.tag-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.tag-item{background:rgba(240,233,223,.06);border:1px solid rgba(240,233,223,.12);padding:8px 14px;font-size:11px;color:rgba(240,233,223,.5);letter-spacing:.1em;}
+
+/* FORMS */
+.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px;}
+.form-card{background:var(--card);border:1px solid var(--bord);padding:28px 22px;text-align:center;transition:.25s;cursor:default;}
+.form-card:hover{border-color:var(--terra);}
+.form-shape{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;border:2px solid rgba(184,85,53,.3);display:flex;align-items:center;justify-content:center;font-size:26px;}
+.form-card h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:6px;}
+.form-card p{font-size:12px;color:var(--lo);line-height:1.7;}
+
+/* INFO / WARN */
+.info-box{background:rgba(184,85,53,.06);border:1px solid rgba(184,85,53,.2);border-left:3px solid var(--terra);padding:20px 24px;margin:28px 0;}
+.info-box strong{color:var(--terra);font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.info-box p{font-size:13px;color:var(--mid);line-height:1.75;}
+.warn-box{background:rgba(200,50,30,.05);border:1px solid rgba(200,50,30,.2);border-left:3px solid #C43230;padding:20px 24px;margin:28px 0;}
+.warn-box strong{color:#C43230;font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.warn-box p{font-size:13px;color:var(--mid);line-height:1.75;}
+
+/* TICKER */
+.ticker-wrap{background:var(--terra);overflow:hidden;padding:14px 0;}
+.ticker{display:flex;animation:tick 55s linear infinite;white-space:nowrap;}
+.ticker span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0 48px;}
+.ticker span::before{content:'◆';margin-right:48px;opacity:.5;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* CLOSING — SERIES FINALE */
+.closing{background:var(--ink);padding:120px 56px;text-align:center;position:relative;overflow:hidden;}
+.closing-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(184,85,53,.12) 0%,transparent 65%);pointer-events:none;}
+.closing-inner{position:relative;z-index:2;max-width:800px;margin:0 auto;}
+.closing h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:400;color:var(--bg);margin-bottom:20px;line-height:1.05;}
+.closing h2 em{font-style:italic;color:var(--t2);}
+.closing p{font-size:15px;color:rgba(240,233,223,.5);line-height:1.9;margin-bottom:36px;}
+.series-complete{display:flex;gap:2px;justify-content:center;margin-top:40px;}
+.sc-item{padding:12px 20px;background:rgba(240,233,223,.04);border:1px solid rgba(240,233,223,.1);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,233,223,.35);}
+.sc-item.done{background:rgba(184,85,53,.15);border-color:rgba(184,85,53,.3);color:var(--t2);}
+.closing-brand{margin-top:48px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:rgba(240,233,223,.2);}
+footer{padding:28px 56px;background:var(--ink);border-top:1px solid rgba(240,233,223,.06);display:flex;justify-content:space-between;align-items:center;}
+.f-brand{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--t2);}
+.f-note{font-size:10px;letter-spacing:.12em;color:rgba(240,233,223,.2);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}.rd4{transition-delay:.4s;}
+
+@media(max-width:900px){
+  nav{padding:14px 20px;}
+  .nav-series{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:100px 24px 60px;min-height:55vh;}
+  .hero-right{padding:56px 24px;}
+  .sec,.ch-band,.science-strip,.sculpt-sec,.closing,footer{padding-left:24px;padding-right:24px;}
+  .hist-timeline::before{left:24px;transform:none;}
+  .ht-row{grid-template-columns:48px 1fr;}
+  .ht-left{display:none;}
+  .ht-right{padding-left:20px;}
+  .science-grid,.mistakes-grid,.forms-grid,.sculpt-grid,.steps-wrap,.approach-split{grid-template-columns:1fr;}
+  .ch-band{flex-direction:column;gap:12px;}
+  .series-complete{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav>
+  <div class="nav-logo">@serenacreando</div>
+  <div class="nav-series">Hand-Building Series <span>04 / 04</span> Hollow Technique</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-hollow-bg">
+      <div class="hollow-ring hr1"></div>
+      <div class="hollow-ring hr2"></div>
+      <div class="hollow-ring hr3"></div>
+      <div class="hollow-ring hr4"></div>
+    </div>
+    <div class="hero-num">04</div>
+    <div class="hero-left-content">
+      <div class="hero-series">Hand-Building Series · Technique 04</div>
+      <h1 class="hero-h1">Hollow<em>Technique</em></h1>
+      <p class="hero-sub">Clay built solid, then opened from within. The technique of sculpture — and the one that teaches you that what's inside matters as much as what shows on the surface.</p>
+      <div class="hero-facts">
+        <div class="hf"><span class="hf-num">29,000</span><span class="hf-label">Years of sculpture</span></div>
+        <div class="hf"><span class="hf-num">3cm</span><span class="hf-label">Max safe wall</span></div>
+        <div class="hf"><span class="hf-num">∞</span><span class="hf-label">Forms possible</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <p class="hero-quote">"Sculpting is the act of believing in a form before it exists. Hollowing is the act of trusting the walls you built."</p>
+    <p class="hero-quote-source">— @serenacreando</p>
+    <div class="hero-divider"></div>
+    <p class="hero-intro">Hollow technique is where ceramics becomes sculpture. It's the technique that asks you to work from the outside in — to build a complete form, then carefully open it and remove the material that was only ever there to support the shape. Done well, it gives you absolute freedom of form: any silhouette, any texture, any three-dimensional idea your hands can build. Done carelessly, it gives you a kiln full of exploded clay. This is the most demanding technique in the series — and the most rewarding.</p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Build Solid First</span><span>Hollow at Leather Hard</span><span>Max 3cm Walls</span><span>Air Holes Are Essential</span><span>Score & Slip Every Join</span><span>Match Moisture Levels</span><span>Dry Slowly</span><span>Build Solid First</span><span>Hollow at Leather Hard</span><span>Max 3cm Walls</span><span>Air Holes Are Essential</span><span>Score & Slip Every Join</span><span>Match Moisture Levels</span><span>Dry Slowly</span>
+  </div>
+</div>
+
+<!-- CHAPTER I: HISTORY -->
+<div class="ch-band">
+  <div class="ch-n">I</div>
+  <div class="ch-text">
+    <h2>The First Sculpture<br>Was <em>Clay</em></h2>
+    <p>29,000 years ago, someone pressed clay into a human form and put it in a fire. They weren't making a pot. They were making something that had never existed before — a three-dimensional image of a person. The history of hollow ceramic sculpture begins there.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">History</div>
+    <h2 class="sec-h2 reveal rd1">From Paleolithic figurines<br>to <em>terracotta armies</em></h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">Long before anyone made a vessel, someone made a figure. The desire to give three-dimensional form to a living body — human, animal, divine — is older than pottery itself. Hollow technique is the one that made large-scale sculpture possible in clay.</p>
+
+    <div class="hist-timeline">
+      <div class="ht-row reveal">
+        <div class="ht-left">
+          <span class="ht-date">29,000 BCE</span>
+          <div class="ht-title">Venus of Dolní Věstonice — The World's Oldest Ceramic</div>
+          <p class="ht-desc">Found in 1925 in what is now the Czech Republic, this 11cm female figurine is the oldest known fired ceramic object in the world — predating all pottery by thousands of years. Made from local loess clay mixed with powdered mammoth bone, it was fired in a communal hearth at temperatures of 500–800°C. Forensic analysis revealed it was built in two primary segments joined together, with separately fashioned breasts and legs luted onto the main form. The Paleolithic people who made her weren't potters — they were sculptors. And alongside this figurine, archaeologists found over 2,300 animal figures fired in the same kilns. Many appear to have been deliberately thermal-shocked to shatter in the fire — perhaps they were ritual objects designed to be destroyed.</p>
+        </div>
+        <div class="ht-dot">♀</div>
+        <div class="ht-right"></div>
+      </div>
+
+      <div class="ht-row reveal">
+        <div class="ht-left"></div>
+        <div class="ht-dot">🏺</div>
+        <div class="ht-right">
+          <span class="ht-date">5,000–3,000 BCE</span>
+          <div class="ht-title">Mesopotamia — Hollow Modeled Figurines</div>
+          <p class="ht-desc">Across Mesopotamia and the ancient Near East, clay figurines were produced in enormous quantities — representations of gods, animals, worshippers, and fertility symbols. By 3000 BCE, potters had learned to build larger sculptures hollow from the start, coiling or pinching the clay into three-dimensional forms with walls thin enough to fire without cracking. The Sumerian statuettes found in the temple of Nippur (2750–2600 BCE) demonstrate sophisticated hollow modeling — large-eyed figures with precisely constructed heads, hands, and robes, built section by section and joined while leather-hard.</p>
+        </div>
+      </div>
+
+      <div class="ht-row reveal">
+        <div class="ht-left">
+          <span class="ht-date">1,400–400 BCE</span>
+          <div class="ht-title">Ancient Greece — Tanagra Figurines</div>
+          <p class="ht-desc">Greek terra-cotta figurines — most famously the Tanagra figurines from Boeotia — were produced by the thousands using a combination of hollow mold-pressing and hand-modeling. These small figures of women in everyday dress — walking, holding fans, adjusting their hair — were among the most widely distributed luxury objects of the ancient world. Their hollow construction allowed bright polychrome painting on the surface after firing. Augustus in Rome collected them. They were found from Egypt to Afghanistan. The same technique — build hollow, fire, paint — produced the colossal cult statues of Greek temples.</p>
+        </div>
+        <div class="ht-dot">🏛️</div>
+        <div class="ht-right"></div>
+      </div>
+
+      <div class="ht-row reveal">
+        <div class="ht-left"></div>
+        <div class="ht-dot">⚔️</div>
+        <div class="ht-right">
+          <span class="ht-date">~210 BCE</span>
+          <div class="ht-title">China — The Terracotta Army of Qin Shi Huang</div>
+          <p class="ht-desc">The most extraordinary achievement of hollow ceramic sculpture in history: 8,000 life-sized warriors, horses, and chariots built from the dense, highly grogged clay of the Lintong region near Xi'an. Each figure was constructed hollow — coiled torsos with attached slab limbs and hand-modeled heads, each face reportedly unique. The dense local clay allowed walls up to 4cm thick to fire without exploding. They were assembled in sections, fired individually, then assembled in the burial pits and painted with pigments over lacquer. The army wasn't discovered until 1974, when a farmer drilling a well broke through the ceiling of the first pit.</p>
+        </div>
+      </div>
+
+      <div class="ht-row reveal">
+        <div class="ht-left">
+          <span class="ht-date">500 BCE – 500 CE</span>
+          <div class="ht-title">West Africa — Nok Culture Terracottas</div>
+          <p class="ht-desc">The Nok culture of present-day Nigeria produced life-sized and near-life-sized hollow ceramic heads and figures with extraordinary technical sophistication — among the earliest known large-scale sculpture in sub-Saharan Africa. Built using coil construction and hollowed before firing, these terracotta figures feature elaborate hairstyles, jewelry, and facial expressions. Their hollow construction, smooth surfaces, and controlled firing demonstrate a fully developed sculptural tradition operating completely independently of the Mediterranean world. They were made nearly 2,500 years ago and remained unknown to the wider world until the 1940s.</p>
+        </div>
+        <div class="ht-dot">🌍</div>
+        <div class="ht-right"></div>
+      </div>
+
+      <div class="ht-row reveal">
+        <div class="ht-left"></div>
+        <div class="ht-dot">✦</div>
+        <div class="ht-right">
+          <span class="ht-date">20th Century</span>
+          <div class="ht-title">Modern Studio Sculpture — Freedom of Form</div>
+          <p class="ht-desc">In the 20th century, sculptors like Ken Price and Viola Frey elevated hollow clay building into a fine art medium. Price built small, biomorphic hollow forms with intensely colored glazed surfaces that looked simultaneously ancient and futuristic. Frey constructed monumental hollow figurative sculptures — figures several meters tall — using coiling and hollow-building techniques directly descended from the Nok and Tanagra traditions. Today, hollow technique is understood as the most technically demanding and formally unlimited of all ceramic construction methods.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>The Older-Than-Pottery Fact</strong>
+      <p>The Venus of Dolní Věstonice was fired approximately 29,000 years ago — roughly 19,000 years before anyone made a functional ceramic pot. The first use of fired clay was not to carry water or store grain. It was to give permanent form to the human body. Ceramic sculpture is not a branch of pottery. In the history of clay, it came first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER II: TWO APPROACHES -->
+<div class="ch-band">
+  <div class="ch-n">II</div>
+  <div class="ch-text">
+    <h2>Two Ways to<em>Build Hollow</em></h2>
+    <p>There are two fundamentally different approaches to hollow technique — and knowing which to choose before you start will save you from a frustrated afternoon of trying to hollow a form that was designed for the other method.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">The Two Approaches</div>
+    <h2 class="sec-h2 reveal rd1">Build hollow from the start,<br>or <em>build solid then open</em></h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">The choice between these two paths shapes everything about how you work. One gives you full sculptural freedom as you build. The other gives you the ability to refine the exterior completely before committing to the interior.</p>
+
+    <div class="approach-split">
+      <div class="approach-card build reveal rd1">
+        <span class="ap-label">Approach One</span>
+        <h3>Build Hollow from the Start</h3>
+        <span class="ap-sub">Pinch, coil, or slab into a hollow form as you go</span>
+        <p>You construct the form with hollow walls from the beginning — using pinching, coiling, or slabs to build three-dimensional shapes while keeping the interior empty. This is how the Nok terracottas were built. How most large ceramic animals and figures are made today.</p>
+        <p>The advantage: you never need to cut and reassemble. The disadvantage: you must plan your form in advance, build in sections (letting each part firm up before adding more), and you can't easily access the exterior to refine it once the upper sections are added.</p>
+        <ul class="ap-list">
+          <li>Best for organic, flowing forms — figures, animals, vessels with complex silhouettes</li>
+          <li>Requires building in sessions — let each section firm before continuing upward</li>
+          <li>Use foam, crumpled paper, or dry clay armatures as internal supports if needed</li>
+          <li>Every join must score & slip — inside and out</li>
+          <li>Suitable for air-dry clay: build section by section, let each section firm</li>
+        </ul>
+      </div>
+      <div class="approach-card solid reveal rd2">
+        <span class="ap-label">Approach Two</span>
+        <h3>Build Solid, Then Hollow Out</h3>
+        <span class="ap-sub">Sculpt freely, then open at leather-hard</span>
+        <p>You build the form completely solid — adding and removing clay freely like a traditional sculptor — then at leather-hard stage, you cut it open, remove the interior clay, and reassemble. This method gives you total freedom during the building phase and is ideal for complex, detailed figurative work.</p>
+        <p>The advantage: complete sculptural freedom while building — you can add, remove, adjust anything at any stage. No worrying about wall thickness until you're done. The tradeoff: the hollowing process requires patience and precision, and every reassembled join must be executed carefully.</p>
+        <ul class="ap-list">
+          <li>Best for detailed figures, portraits, complex organic forms</li>
+          <li>Must be done at leather-hard — not too soft, not too dry</li>
+          <li>Cut walls must be no thicker than 2.5–3cm after hollowing</li>
+          <li>Make registration marks before cutting so pieces realign perfectly</li>
+          <li>Pierce air holes in all closed areas — trapped steam explodes in the kiln</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>The Hybrid: Clay Armature Method</strong>
+      <p>A third approach used by experienced sculptors: build outward from a clay armature — a stiffened clay core that supports the form and shrinks with it during drying and firing. Unlike metal or wood armatures (which must be removed and can crack the clay as it shrinks), a clay armature becomes part of the piece. This technique is particularly powerful for portrait heads and figurative busts — it gives you a structural scaffold to build onto without creating internal stress during shrinkage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER III: SCIENCE -->
+<div class="ch-band">
+  <div class="ch-n">III</div>
+  <div class="ch-text">
+    <h2>Why Thick Clay<em>Explodes</em></h2>
+    <p>The rule is simple: no wall thicker than 3cm. The physics behind it are fascinating — and once you understand them, you'll never skip the hollowing process again.</p>
+  </div>
+</div>
+
+<section class="science-strip">
+  <div class="ss-inner">
+    <div class="sec-tag reveal">Science</div>
+    <h2 class="sec-h2 reveal rd1">What happens inside<br><em>thick clay</em> in the kiln</h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">A kiln firing isn't just heat. It's a rapid molecular transformation — water converting to steam, silica restructuring, clay particles fusing. Every one of these changes can destroy a piece if the walls are too thick. Understanding the physics makes you a better sculptor.</p>
+
+    <div class="science-grid">
+      <div class="sci-card reveal rd1">
+        <span class="sci-icon">💥</span>
+        <h3>The Steam Explosion</h3>
+        <p>All clay contains water — even bone-dry clay retains chemically bonded water within its molecular structure. When a kiln heats rapidly, that water converts to steam. Steam expands to 1,700 times the volume of liquid water. In thin walls (under 2.5cm), the steam can escape through the clay body before pressure builds. In thick walls, it's trapped — and when the pressure exceeds the clay's tensile strength, the piece explodes. This is not a malfunction. It is physics. The fix is removing the mass that traps the steam.</p>
+      </div>
+      <div class="sci-card reveal rd2">
+        <span class="sci-icon">🧱</span>
+        <h3>The 3cm Rule</h3>
+        <p>Maximum safe wall thickness is approximately 2.5–3cm for well-grogged clay. The exact limit depends on grog content (more grog = more porous = steam escapes more easily), firing speed (slower firing gives more time for steam to exit), and clay body (open-textured sculptural clays allow more steam migration than smooth porcelains). For air-dry clay, no kiln means no steam explosion — but thick sections still crack from differential drying, making even wall thickness just as important.</p>
+      </div>
+      <div class="sci-card reveal rd3">
+        <span class="sci-icon">📉</span>
+        <h3>Shrinkage & Uneven Stress</h3>
+        <p>Clay shrinks 10–20% as it dries and fires. In a uniformly-walled piece, this shrinkage is even and the piece survives intact. In a piece with thick and thin sections, the thin parts shrink faster — pulling against the slower-shrinking thick sections. The result is cracking along the boundaries between thick and thin. This is why evenness of wall thickness matters as much as the thickness itself: the goal isn't just thin walls, it's consistent walls throughout the entire piece.</p>
+      </div>
+      <div class="sci-card reveal rd1">
+        <span class="sci-icon">💨</span>
+        <h3>Air Holes Are Not Optional</h3>
+        <p>Any fully enclosed space inside a ceramic piece — a hollow head, a closed vessel, an arm built as a sealed tube — traps air. When the kiln fires, that trapped air expands. If there's no outlet, it blows through the weakest wall. The solution is always a small air hole: pierce through to the interior with a needle tool, through the base or a hidden surface. The hole must be at least 3–4mm in diameter and remain open after firing — it can't close as the clay shrinks.</p>
+      </div>
+      <div class="sci-card reveal rd2">
+        <span class="sci-icon">🌡️</span>
+        <h3>Candling: The Slow-Heat Solution</h3>
+        <p>Professional ceramicists who fire thick-walled work use a technique called candling: holding the kiln at a low temperature (80–120°C) for several hours before beginning the actual firing ramp. This drives out residual moisture gradually, before it can convert to steam. Candling is the insurance policy against explosions in thick work — especially large sculpture that has been dried slowly over weeks and may still retain moisture deep in the walls.</p>
+      </div>
+      <div class="sci-card reveal rd3">
+        <span class="sci-icon">🪨</span>
+        <h3>Grog: The Sculptor's Best Friend</h3>
+        <p>Grog (pre-fired, ground clay) added to a sculptural clay body creates an open, porous structure with built-in micro-channels for steam and air to escape. Sculptural clays typically contain 20–40% grog or sand — far more than throwing clays. Higher grog content also reduces shrinkage, improves structural stability when building tall forms, and makes the clay easier to handle at large scale. For hollow sculpture, always use a grogged clay. Never try to build large hollow forms in smooth porcelain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER IV: TECHNIQUE -->
+<div class="ch-band">
+  <div class="ch-n">IV</div>
+  <div class="ch-text">
+    <h2>The Solid-Then-Hollow<em>Method</em></h2>
+    <p>Eight steps through the build-solid-then-hollow approach — the most liberating method for ceramic sculpture. Build freely. Then open the form and trust what you find inside.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Technique</div>
+    <h2 class="sec-h2 reveal rd1">How to build, hollow,<br>and <em>reassemble</em></h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">This technique gives you complete freedom during the building phase — no thinking about wall thickness, no building in sessions, no worrying about structural support. Build it as a sculptor. Then, at leather-hard, become a surgeon.</p>
+
+    <div class="steps-wrap">
+      <div class="step-card reveal rd1">
+        <div class="step-num-bg">1</div>
+        <div class="step-num">Step 01</div>
+        <h3>Build Solid — Completely</h3>
+        <p>Build your form solid, as if you were a traditional sculptor working in stone or wax. Add clay freely, remove it freely, refine surfaces, correct proportions, add texture. Don't think about wall thickness yet. The only rule during this phase: keep the clay consistently moist so you can work it — mist lightly and cover loosely when resting. Build the complete exterior form before thinking about the interior.</p>
+        <div class="step-tip">Use a grogged sculptural clay from the start — at least 20% grog. It will hold its shape better during building and be far more forgiving during firing.</div>
+      </div>
+      <div class="step-card reveal rd2">
+        <div class="step-num-bg">2</div>
+        <div class="step-num">Step 02</div>
+        <h3>Stop at Leather-Hard</h3>
+        <p>The hollowing window is leather-hard stage — the clay is firm enough to hold its shape when cut, but soft enough for the walls to be scraped and the cut sections to be re-joined. If you miss leather-hard and the clay becomes bone-dry, hollowing becomes extremely difficult: the walls crumble under the scraper and join lines won't heal. Check daily: the piece should feel cool to the touch, resist a thumbprint, and hold its shape when held upright.</p>
+        <div class="step-tip">Don't let the piece dry unevenly. Cover loosely with plastic. If one section gets too hard while another is still soft, mist the harder area lightly to equalize moisture.</div>
+      </div>
+      <div class="step-card reveal rd3">
+        <div class="step-num-bg">3</div>
+        <div class="step-num">Step 03</div>
+        <h3>Plan Your Cuts</h3>
+        <p>Before cutting, study the form. Where are the areas with the least detail — the back of a head, the underside, the base? That's where your cuts go. Plan to make horizontal cuts where possible — gravity helps hold the piece stable as it dries after reassembly. Make your cuts at points where you can reach every interior surface that needs hollowing. Mark two small registration notches on either side of each planned cut line — these will guide you in realigning the pieces perfectly.</p>
+        <div class="step-tip">A bevel cut — angled slightly inward rather than straight — creates a stronger join after reassembly and helps the two sections seat together precisely.</div>
+      </div>
+      <div class="step-card reveal rd4">
+        <div class="step-num-bg">4</div>
+        <div class="step-num">Step 04</div>
+        <h3>Cut & Hollow Section by Section</h3>
+        <p>Make your first cut with a clay knife or fettling knife. Set the removed section on foam (not a hard surface — it will dry unevenly). Use a wire loop tool to hollow the inside of the removed section first, scraping walls down to 1.5–2.5cm thickness. Do not smooth the interior surface — a slightly rough interior helps steam and air migrate through the clay during firing. Then hollow the remaining piece through the cut opening, working as deep as you can reach before making the next cut.</p>
+        <div class="step-tip">Work section by section from the top down. Hollow each section before making the next cut — this way you're always working with a stable form and can see what you're doing.</div>
+      </div>
+      <div class="step-card reveal rd1">
+        <div class="step-num-bg">5</div>
+        <div class="step-num">Step 05</div>
+        <h3>Check Wall Thickness</h3>
+        <p>As you hollow, check wall thickness regularly. Use a needle tool: pierce it through the wall from the outside, then measure the depth against your finger. Your target is 1.5–2.5cm throughout — consistent, never exceeding 3cm. Pay special attention to protrusions and thicker sections like a nose, chin, or base — these are where excess mass hides. Pierce air holes through all completely enclosed areas: every hollow space must have at least one outlet.</p>
+        <div class="step-tip">A needle tool marker method: mark your target depth (2cm) on the needle with a piece of tape. When the tape hits the surface, the wall is at the right thickness.</div>
+      </div>
+      <div class="step-card reveal rd2">
+        <div class="step-num-bg">6</div>
+        <div class="step-num">Step 06</div>
+        <h3>Pierce Air Holes</h3>
+        <p>Before reassembling, ensure every enclosed space has an air exit. Pierce through to each interior cavity with a needle tool or thin skewer — making a hole at least 3–4mm diameter (smaller holes close up during shrinkage). Place air holes in inconspicuous locations: the base, the back, underneath a detail. The holes must remain open after firing — check their placement against your firing plan so they're accessible and won't be blocked by kiln furniture.</p>
+        <div class="step-tip">When in doubt, add more air holes. A visible small hole is far less catastrophic than a kiln explosion. You can partially conceal holes with texture or glaze — you cannot un-explode a sculpture.</div>
+      </div>
+      <div class="step-card reveal rd3">
+        <div class="step-num-bg">7</div>
+        <div class="step-num">Step 07</div>
+        <h3>Reassemble with Score & Slip</h3>
+        <p>Score both cut surfaces with a serrated tool — shallow, wide crosshatch marks. Apply slip to both sides, let it soak for 30 seconds. Use your registration marks to align the pieces precisely, then press together firmly and rock the joint gently. Blend a thin coil of soft clay over the exterior join line and work it in with a damp tool. Cover the reassembled piece loosely with plastic for several days — the moisture from the fresh slip needs to equalize with the leather-hard walls before the piece can begin drying.</p>
+        <div class="step-tip">After reassembly, the join line is the weakest point. Don't rush drying. The piece needs time for the slip bond to fully develop before you expose it to air.</div>
+      </div>
+      <div class="step-card reveal rd4">
+        <div class="step-num-bg">8</div>
+        <div class="step-num">Step 08</div>
+        <h3>Dry Slowly, Then Fire</h3>
+        <p>Hollow sculpture must dry slowly and evenly — far more slowly than a vessel. Tent the piece loosely in newspaper (which holds humidity and buffers drafts without sealing the moisture in) or use progressively looser plastic coverage over days. Thin sections (arms, fingers, ears) dry faster than the body — check daily and mist if needed. For kiln firing, use a long preheat (candling) at 80–120°C for 2–4 hours before beginning the firing ramp. This is not optional for large hollow work.</p>
+        <div class="step-tip">A 25-pound solid sculpture left to dry naturally can take 4+ months before the center is truly bone-dry. A well-hollowed sculpture of the same exterior size dries in days. The hollowing isn't just about the kiln — it's about time.</div>
+      </div>
+    </div>
+
+    <div class="warn-box reveal">
+      <strong>Critical Rule: Air Holes in Every Enclosed Space</strong>
+      <p>This is non-negotiable. Any fully sealed hollow space — a head with no opening, an arm built as a closed tube, a decorative ball on a handle — will trap steam during firing and explode. Every enclosed space must have at least one air hole, minimum 3–4mm diameter, placed where it won't close during shrinkage. This applies to vessels, sculpture, and decorative objects equally. If you're uncertain whether a space is enclosed, pierce it. The small mark is invisible. The explosion is not.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER V: MISTAKES -->
+<div class="ch-band">
+  <div class="ch-n">V</div>
+  <div class="ch-text">
+    <h2>The Six <em>Classic</em> Mistakes</h2>
+    <p>Hollow building failures are dramatic. A piece that explodes in the kiln takes nearby work with it. Knowing these six mistakes in advance will save you — and your kiln companions.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Mistakes & Fixes</div>
+    <h2 class="sec-h2 reveal rd1">What goes wrong — and<br><em>exactly</em> how to fix it</h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">Hollow building mistakes fall into two categories: explosions (dramatic, irreversible) and cracks (recoverable if caught early). The first category is entirely preventable with correct technique.</p>
+
+    <div class="mistakes-grid">
+      <div class="mistake-card danger reveal rd1">
+        <span class="mistake-icon">💥</span>
+        <h3>Firing Too Thick</h3>
+        <p>The piece explodes in the kiln. Walls exceeding 3cm trap steam faster than it can escape through the clay body. The explosion destroys the piece and often damages work nearby. Once fired, there is no fix.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> Hollow at leather-hard, reduce all walls to 1.5–2.5cm. If uncertain about wall thickness, use the needle tool test before firing. When in doubt: candle the kiln slowly before ramping temperature.</div>
+      </div>
+      <div class="mistake-card danger reveal rd2">
+        <span class="mistake-icon">🔒</span>
+        <h3>No Air Hole in Enclosed Space</h3>
+        <p>A sealed hollow space traps air and steam during firing. The pressure blows through the thinnest nearby wall. This often happens with decorative handles, hollow spheres on lids, or heads where the opening was sealed.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> Pierce every enclosed interior space before firing. At minimum 3–4mm diameter. In a hidden location. This cannot be added after firing.</div>
+      </div>
+      <div class="mistake-card reveal rd3">
+        <span class="mistake-icon">⏰</span>
+        <h3>Hollowing Too Late or Too Early</h3>
+        <p>Too early (still soft): the walls collapse and distort when you try to cut them. The form loses its shape. Too late (bone-dry): the walls crumble under the loop tool and the cut surfaces won't re-join properly.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> Hollow at leather-hard — cool to touch, holds shape, resists thumbprint, still slightly flexible. Check daily. The window is wider than you think but it does close.</div>
+      </div>
+      <div class="mistake-card reveal rd1">
+        <span class="mistake-icon">🔀</span>
+        <h3>Misaligned Reassembly</h3>
+        <p>The two halves don't line up correctly. The join creates a visible ridge, one side is higher than the other, or the surface texture doesn't match across the seam.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> Always make at least two registration marks before cutting. Small notches on either side of the cut line that align perfectly when the pieces are rejoined. These prevent rotation and misalignment.</div>
+      </div>
+      <div class="mistake-card reveal rd2">
+        <span class="mistake-icon">💧</span>
+        <h3>Rushing the Drying After Reassembly</h3>
+        <p>The freshly-slipped join is the most vulnerable point. If the piece is exposed to air too quickly, the join dries before the bond has fully formed — and cracks open during the final drying stage.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> After reassembly, cover with loose plastic for at least 48 hours. Let the slip moisture equalize into the leather-hard walls before beginning to dry. Patience here saves the piece.</div>
+      </div>
+      <div class="mistake-card reveal rd3">
+        <span class="mistake-icon">🪨</span>
+        <h3>Using the Wrong Clay</h3>
+        <p>Smooth, fine clays (porcelain, fine stoneware) don't allow steam to escape easily, have higher firing shrinkage, and crack at less provocation during the stresses of hollow technique. Beginners often use whatever clay is available.</p>
+        <div class="mistake-fix"><strong>Fix:</strong> Use a grogged sculptural clay with at least 20% grog content. The grog creates micro-channels for steam and air to escape, reduces shrinkage, and makes the clay far more forgiving at every stage of the process.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER VI: GREAT SCULPTURES -->
+<div class="ch-band">
+  <div class="ch-n">VI</div>
+  <div class="ch-text">
+    <h2>What Clay Can<em>Become</em></h2>
+    <p>The hollow technique is where ceramics stops being a craft and starts being sculpture. These are the forms it makes possible — and the tradition you're entering when you build your first hollow piece.</p>
+  </div>
+</div>
+
+<section class="sculpt-sec">
+  <div class="sculpt-inner">
+    <div class="sec-tag reveal">Sculpture & Possibility</div>
+    <h2 class="sec-h2 reveal rd1">From figurine to<br><em>monumental form</em></h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">Every technique in this series gives you a different kind of freedom. Pinching gives you intimacy. Coiling gives you height. Slabs give you geometry. Hollow building gives you everything else — the complete, three-dimensional form, at any scale, in any shape your imagination can hold.</p>
+
+    <div class="sculpt-grid">
+      <div class="sc-panel light reveal rd1">
+        <h3>The Figurative Tradition</h3>
+        <span class="sc-sub">29,000 BCE → Today</span>
+        <p>The oldest ceramic tradition in the world is figurative sculpture — the human body in clay. From the Venus of Dolní Věstonice to the Nok terracottas to the Tanagra figurines to contemporary studio ceramicists, the impulse to render the human form in clay is unbroken across 29,000 years. Hollow building is the technique that makes this possible at scale. Every figure larger than a fist must be built hollow to survive firing — and the process of deciding where to cut, how to hollow, how to reassemble is itself a form of intimate knowledge about the form you've made.</p>
+        <div class="tag-row">
+          <div class="tag-item">Figurines & portraits</div>
+          <div class="tag-item">Animal sculpture</div>
+          <div class="tag-item">Abstract forms</div>
+          <div class="tag-item">Monumental figures</div>
+        </div>
+      </div>
+      <div class="sc-panel accent reveal rd2">
+        <h3>The Terracotta Army</h3>
+        <span class="sc-sub">China · ~210 BCE</span>
+        <p>8,000 hollow ceramic soldiers, each unique, built from a dense grogged local clay with walls up to 4cm thick. Each figure was constructed in sections — torso coiled, limbs attached as slabs, heads individually modeled — then assembled in the burial pits after firing. The hair was impressed, the uniforms were painted, the weapons were real metal. They were built by hundreds of craftspeople working simultaneously, and the entire army was completed within the reign of one emperor. No individual signature survives. The work itself is the monument.</p>
+        <span class="sc-stat">8,000</span>
+        <span class="sc-stat-label">Individual hollow ceramic figures</span>
+      </div>
+      <div class="sc-panel accent reveal rd3">
+        <h3>Viola Frey</h3>
+        <span class="sc-sub">United States · 1933–2004</span>
+        <p>The most significant figurative ceramic sculptor of the 20th century. Frey built monumental hollow figures — some over two meters tall — using coil construction and hollow-building techniques on a scale that was unprecedented in studio ceramics. Her figures are deliberately awkward, brightly glazed, emotionally raw. They stand in museums across the world. She built them in sections in her Oakland studio, fired them in a large gas kiln, and assembled the sections with steel armature after firing. The largest pieces required forklifts to move. She made them with her hands.</p>
+        <div class="tag-row">
+          <div class="tag-item">Coil-built hollow figures</div>
+          <div class="tag-item">Up to 2m+ tall</div>
+          <div class="tag-item">Assembled post-firing</div>
+        </div>
+      </div>
+      <div class="sc-panel light reveal rd4">
+        <h3>What You Can Build</h3>
+        <span class="sc-sub">Starting points for hollow work</span>
+        <p>You don't need to build two meters of terracotta warriors to enter this tradition. A small hollow figure the size of your hand is a complete act of sculpture. A hollow animal, a portrait head, an abstract vessel — each one requires the same fundamental decisions: how to support the form as it builds, where to make the cut, how to hollow without losing the surface, how to trust the join. The scale changes. The principles don't. Start small, build completely, and hollow with patience.</p>
+        <div class="tag-row">
+          <div class="tag-item">Hollow figurines</div>
+          <div class="tag-item">Portrait heads</div>
+          <div class="tag-item">Animal sculpture</div>
+          <div class="tag-item">Abstract vessels</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Forms & Possibilities</div>
+    <h2 class="sec-h2 reveal rd1">Eight forms to explore<br>with <em>hollow technique</em></h2>
+    <div class="rule reveal rd2"></div>
+    <p class="sec-lead reveal rd3">Hollow building has one constraint — wall thickness — and infinite freedom in every other direction. These forms are starting points, not boundaries.</p>
+
+    <div class="forms-grid">
+      <div class="form-card reveal rd1">
+        <div class="form-shape">🧍</div>
+        <h3>Human Figures</h3>
+        <p>The oldest use of the technique. Build solid, hollow at leather-hard. Start small — a 15cm figure teaches you everything the full process requires.</p>
+      </div>
+      <div class="form-card reveal rd2">
+        <div class="form-shape">🐾</div>
+        <h3>Animal Sculpture</h3>
+        <p>Animals are often easier than humans for beginners — fewer proportional constraints, more forgiving silhouettes. Dogs, birds, horses, abstract creatures.</p>
+      </div>
+      <div class="form-card reveal rd3">
+        <div class="form-shape">👤</div>
+        <h3>Portrait Heads</h3>
+        <p>The most challenging and rewarding form. Build over a clay armature skull for best results. Hollow through the crown or base before the surface is complete.</p>
+      </div>
+      <div class="form-card reveal rd4">
+        <div class="form-shape">🏺</div>
+        <h3>Sculptural Vessels</h3>
+        <p>Vessels with figurative or sculptural elements — faces emerging from a vase wall, animals forming the handle, the vessel itself as a body. Hollow-built from the start.</p>
+      </div>
+      <div class="form-card reveal rd1">
+        <div class="form-shape">🌿</div>
+        <h3>Organic Abstracts</h3>
+        <p>Forms that reference nature without representing it literally — seed pods, geological formations, cellular structures. Build solid, hollow freely, trust the form.</p>
+      </div>
+      <div class="form-card reveal rd2">
+        <div class="form-shape">🌱</div>
+        <h3>Masks & Faces</h3>
+        <p>Flat-backed hollow forms — wall-mounted faces, masks, relief sculpture. Build the face fully, back it with a slab once leather-hard, hollow from behind.</p>
+      </div>
+      <div class="form-card reveal rd3">
+        <div class="form-shape">🌀</div>
+        <h3>Modular Sculpture</h3>
+        <p>Multiple hollow forms assembled after firing. Each piece is manageable in size; the assembled work can be monumental. The Terracotta Army approach.</p>
+      </div>
+      <div class="form-card reveal rd4">
+        <div class="form-shape">💎</div>
+        <h3>Decorative Objects</h3>
+        <p>Hollow ceramic objects for the home — bookends, figurines, decorative spheres, sculptural candle holders. Hollow building for function as well as art.</p>
+      </div>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>Air Dry Clay Note</strong>
+      <p>With air-dry clay, there's no kiln firing — so the steam explosion risk disappears. But the structural rules remain: thick walls crack during drying because the outside dries and contracts faster than the inside. Hollow your air-dry sculpture just as you would a fired piece: at leather-hard stage, walls no thicker than 2–2.5cm, using a wire loop tool. The process is identical. The patience required is identical. The only difference is what happens at the end.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Build Solid First</span><span>Hollow at Leather Hard</span><span>3cm Maximum</span><span>Air Holes Everywhere</span><span>Score & Slip</span><span>Registration Marks</span><span>Dry Very Slowly</span><span>Build Solid First</span><span>Hollow at Leather Hard</span><span>3cm Maximum</span><span>Air Holes Everywhere</span><span>Score & Slip</span><span>Registration Marks</span><span>Dry Very Slowly</span>
+  </div>
+</div>
+
+<!-- CLOSING — SERIES FINALE -->
+<section class="closing">
+  <div class="closing-glow"></div>
+  <div class="closing-inner">
+    <h2>You started with<br>a thumb in clay.<br>Now you build <em>worlds.</em></h2>
+    <p>Pinching taught you to listen to clay. Slabs taught you to think in planes. Coiling taught you patience and height. And hollow technique has taught you the last thing — that inside every form you make, there is space. You put it there. You trusted the walls to hold it. That is what ceramics is: the act of believing in a shape until the kiln proves you right.</p>
+    <p style="color:rgba(240,233,223,.35);font-size:13px;margin-top:16px;">You've completed all four techniques. What you build next is entirely yours.</p>
+
+    <div class="series-complete">
+      <div class="sc-item done">01 Pinching</div>
+      <div class="sc-item done">02 Slabs</div>
+      <div class="sc-item done">03 Coiling</div>
+      <div class="sc-item done">04 Hollow Technique</div>
+    </div>
+
+    <div class="closing-brand">@serenacreando — Hand-Building Series Complete</div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">Serena Creando</div>
+  <div class="f-note">Método Serena Pro · Hand-Building Series · Technique 04 · Series Complete</div>
+</footer>
+
+<script>
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  prog.style.width = (s / h * 100) + '%';
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
